@@ -243,7 +243,7 @@ MonoBehaviour:
   count: 5000
   mode: 1
   forceInterleave: 0
-  srpBatcher: 1
+  srpBatcher: 0
   dynamicBatching: 0
   materialVariants: 1
   spacing: 0.8
