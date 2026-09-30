@@ -34,10 +34,10 @@ Sprite Atlas를 적용하면 여러 텍스처를 하나로 묶어 처리할 수 
 ### Stats 스크린샷
 
 #### #1 Chunk
-![#1](images/week4_stats_01.png)
+![#1](images/%231.png)
 
 #### #2 Individual
-![#2](images/week4_stats_02.png)
+![#2](images/%232.png)
 
 #### #6 Mixed + Atlas
-![#6](images/week4_stats_06.png)
+![#6](images/%236.png)
