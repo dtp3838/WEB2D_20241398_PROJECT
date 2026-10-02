@@ -1,0 +1,50 @@
+{
+    "savedAt": "2026-10-02 13:19",
+    "scene": "Assets/CG2Week4/TilemapLab.unity",
+    "slots": [
+        {
+            "key": "player",
+            "sprite": "cdf834a4c20883f4c862077ca6592360:21300000"
+        },
+        {
+            "key": "enemy",
+            "sprite": "a6dec6d644ce182419f0a484495c4ee4:21300000"
+        },
+        {
+            "key": "projectile",
+            "sprite": "7fcff68b038523a488056764b34a384b:21300000"
+        },
+        {
+            "key": "hp",
+            "sprite": "d024949fec9d56a47a5bbf5262b4c92e:21300000"
+        },
+        {
+            "key": "exp",
+            "sprite": "8264d3a86cc1ea6409ede71e7cbeb543:21300000"
+        },
+        {
+            "key": "coin",
+            "sprite": "6fc13b435f18bf54291ffc509309cbaa:21300000"
+        },
+        {
+            "key": "damage",
+            "sprite": "1f333ad0f41a661418ea0500d700d4f9:21300000"
+        },
+        {
+            "key": "firerate",
+            "sprite": "77719be1d8045774d94beea7e80ac0c7:21300000"
+        },
+        {
+            "key": "range",
+            "sprite": "d6dc63f438108a54d93e191bff06e52d:21300000"
+        },
+        {
+            "key": "heal",
+            "sprite": "4de76ceeff1abb74eaeb2c9ee0711fb6:21300000"
+        },
+        {
+            "key": "speed",
+            "sprite": "235a5131876333b41821ca0c460f464c:21300000"
+        }
+    ]
+}
