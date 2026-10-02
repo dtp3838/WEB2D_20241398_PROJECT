@@ -41,3 +41,21 @@ Sprite Atlas를 적용하면 여러 텍스처를 하나로 묶어 처리할 수 
 
 #### #6 Mixed + Atlas
 ![#6](images/%236.png)
+
+## 5주차 실습 결과
+
+### AI 에셋 전·후 성능 측정
+
+![5주차 표](images/5주차%20표.jpg)
+
+### AI 에셋 생성 결과
+
+#### 적 캐릭터
+![AI Enemy](images/ai_enemy_slime.png)
+
+#### 플레이어 캐릭터
+![AI Player](images/ai_player_knight.png)
+
+### Unity 적용 결과
+
+![5주차 적용 결과](images/스크린샷%202026-10-02%20140757.png)
