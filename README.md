@@ -182,4 +182,24 @@ material.color 방식은 OFF 상태에서 SetPass가 크게 증가하였다.
 - 밝기·외곽·혼합 방식으로 노멀 맵을 만들고, 캐릭터와 벽 타일에서 각 방식의 결과를 비교했다.
 - 테스트 조명의 Normal Maps 설정을 `Disabled`에서 `Accurate`로 바꾸자 플레이어의 입체감 점수가 0.0점에서 41.9점으로 올랐고, 렌더 텍스처 메모리는 11.2 MB 늘었다.
 - 
+### 7주차 측정 기록표
 
+![7주차 측정 기록표](images/7주차.jpg)
+
+#### 7주차 실습 캡처
+
+**실험 씬 — 왼쪽·오른쪽 조명 비교**
+
+![실험 씬 조명 비교](images/measure1_lab_left_right.png)
+
+**플레이어 — 노멀 맵 생성 방식 비교**
+
+![플레이어 노멀 맵 비교](images/method_spr_player.png)
+
+**적 — 노멀 맵 생성 방식 비교**
+
+![적 노멀 맵 비교](images/method_ai_enemy_slime%201.png)
+
+**벽 타일 — 노멀 맵 생성 방식 비교**
+
+![벽 타일 노멀 맵 비교](images/method_tile_wall_32.png)
