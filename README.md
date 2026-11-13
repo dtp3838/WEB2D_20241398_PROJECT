@@ -235,17 +235,18 @@ material.color 방식은 OFF 상태에서 SetPass가 크게 증가하였다.
 | #6 | 그림자 추가 비용 DrawCalls / SetPass | +8 / +20 |
 | #6 | 그림자 추가 메모리 | 약 +3.95 MB |
 
+
 ### 3. 조명 및 그림자 적용 전후 비교
 
 7주차의 어두운 화면과 8주차의 조명 적용 화면, 그림자 적용 화면을 비교하였다.
 
-![8주차 조명 및 그림자 비교](https://raw.githubusercontent.com/dtp3838/WEB2D_20241398_PROJECT/main/images/week8_before_after.png)
+![8주차 조명 및 그림자 비교](images/week8_before_after.png)
 
 ### 4. 플레이어 랜턴과 그림자 움직임
 
-플레이어가 기둥 사이를 이동할 때 랜턴 위치에 따라 그림자의 방향과 넓이가 달라지는 모습을 확인하였다.
+플레이어가 기둥 사이를 이동할 때 랜턴의 위치에 따라 그림자의 방향과 넓이가 달라지는 모습을 확인하였다.
 
-[▶ 기둥 사이를 걷는 짧은 영상 보기](https://github.com/dtp3838/WEB2D_20241398_PROJECT/blob/main/images/기둥%20사이를%20걷는%20짧은%20영상.mp4)
+[▶ 기둥 사이를 걷는 짧은 영상 보기](images/기둥%20사이를%20걷는%20짧은%20영상.mp4)
 
 ### 5. 실습 결과
 
