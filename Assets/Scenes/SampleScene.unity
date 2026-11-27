@@ -286,6 +286,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 6755032356889280353, guid: 0634ff56f9d47134780c2fde6fe43063, type: 3}
+  fireMaterial: {fileID: 2100000, guid: e4701ac82e64b1647b19a79f10cc6ac1, type: 2}
+  magicMaterial: {fileID: 2100000, guid: f2f445e03be618e42bf6a42c5fbe42ae, type: 2}
+  magicChance: 0.5
   spawnInterval: 2
   minSpawnInterval: 0.3
   spawnRadius: 13
@@ -3255,7 +3258,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitReceiver
   flashDuration: 0.12
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &761375921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3358,7 +3360,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 02095b05c1cd74040b6f4dcbab287d00, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
