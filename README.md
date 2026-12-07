@@ -581,8 +581,8 @@ CPU 처리 비용과 메모리 할당량을 함께 고려하는
 
 ## 기말고사 보고서
 
-- [기말고사 보고서 PDF](FinalReport/기말고사_보고서.pdf)
-- [성능 측정 및 시연 자료](FinalReport/)
+- [기말고사 보고서 PDF](FinalReport)
+
 
 ---
 
