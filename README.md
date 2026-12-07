@@ -399,3 +399,182 @@ EnemySpawner 스크립트를 수정하여 몬스터가 생성될 때 화염 또�
 다만 몬스터별 머티리얼 분리, 개별 소멸 진행도, 중복 사망 방지 및 오브젝트 풀 반환은 정상적으로 확인되었다. 픽셀 측정값 차이의 정확한 원인은 확인하지 못하였다.
 
 ---
+
+
+
+
+---
+
+## 12주차 – 절차적 이펙트와 파티클
+
+### 1. 실습 목표
+
+Shader Graph와 Particle System을 활용하여 전투 과정에서 발생하는 다양한 시각적 효과를 구현하였다.
+
+절차적 마법진, 다층 폭발, 발사체의 이동 궤적 및 몬스터 사망 이펙트를 적용하고, Profiler를 활용하여 이펙트 생성에 따른 CPU 처리 시간과 메모리 할당량을 분석하였다.
+
+### 2. 주요 실습 내용
+
+| 실습 항목 | 구현 내용 |
+|---|---|
+| 절차적 마법진 | Polar Coordinates를 활용한 링 및 마디 표현 |
+| 회전 및 맥동 | Time, Rotate, Sine 노드를 활용한 움직임 |
+| Particle System | 파티클의 생성량, 수명, 속도 및 크기 제어 |
+| 다층 폭발 | 섬광, 파편, 연기를 활용한 폭발 연출 |
+| Trail Renderer | 발사체의 이동 궤적 표현 |
+| 사망 연출 | 디졸브 및 사망 파티클 연동 |
+| 성능 측정 | Profiler를 활용한 CPU 및 GC Alloc 분석 |
+| Web Build | 브라우저 환경에서 게임 실행 확인 |
+
+### 3. 개인 과제 – Blue Energy Burst
+
+#### 3-1. 제작 목적
+
+적의 사망 시 에너지가 확산되는 전투 이펙트인
+`FX_BlueEnergyBurst`를 제작하였다.
+
+기존 디졸브 효과에 파티클 연출을 추가하여
+적의 처치 여부를 시각적으로 전달하고,
+전투의 타격감과 완성도를 높이고자 하였다.
+
+#### 3-2. Particle System 설정값
+
+| 항목 | 설정값 |
+|---|---|
+| Prefab Name | FX_BlueEnergyBurst |
+| Duration | 1.6초 |
+| Looping | OFF |
+| Start Delay | 0 |
+| Start Lifetime | 0.1초 |
+| Start Speed | 0 |
+| Start Size | 1 |
+| Start Rotation | 0 |
+| Start Color | White |
+| Gravity Modifier | 0 |
+| Simulation Space | Local |
+| Simulation Speed | 1 |
+| Scaling Mode | Local |
+| Play On Awake | ON |
+| Max Particles | 1000 |
+| Stop Action | Destroy |
+| Culling Mode | Automatic |
+
+※ 위 설정값은 FX_BlueEnergyBurst 부모 Particle System 기준이다.
+
+![Particle System 설정값](images/Particle%20System%20설정값.png)
+
+#### 3-3. 설정값 선정 이유
+
+- Duration을 1.6초로 설정하여 사망 이펙트의 전체 재생 시간을 구성하였다.
+- Looping을 비활성화하여 반복 재생을 방지하였다.
+- Start Delay를 0으로 설정하여 생성 직후 재생되도록 구성하였다.
+- Play On Awake를 활성화하여 프리팹 생성 시 파티클이 자동으로 재생되도록 하였다.
+- Stop Action을 Destroy로 설정하여 재생이 완료된 이펙트 오브젝트가 제거되도록 구성하였다.
+
+### 4. Enemy AI 및 사망 이펙트 연동
+
+Enemy AI 컴포넌트의 Death Fx에
+FX_BlueEnergyBurst 프리팹을 연결하였다.
+
+기존 디졸브 효과와 연계하여 몬스터가 사망했을 때
+파티클 이펙트가 발생하도록 구성하였다.
+
+| 항목 | 설정값 |
+|---|---|
+| Material | M_Dissolve |
+| Dissolve Duration | 0.8초 |
+| Death Fx | FX_BlueEnergyBurst |
+| Move Speed | 2.5 |
+| Attack Range | 0.9 |
+| Attack Damage | 10 |
+| Attack Cooldown | 1 |
+| Exp Drop | 10 |
+
+![Enemy AI Death Fx 연결 화면](images/Enemy%20AI%20Death%20Fx%20연결%20화면.png)
+
+### 5. 이펙트 실행 결과
+
+![이펙트 실행 장면](images/이펙트%20실행장면.png)
+
+적의 사망 과정에서 디졸브 경계가 나타나는
+전투 장면을 확인하였다.
+
+또한 게임 시작 시 특정 위치에 고정되어 나타나던
+불필요한 파티클을 제거하여 전투 화면을 개선하였다.
+
+### 6. Profiler 성능 측정 (#6)
+
+#### 6-1. 측정 환경 및 방법
+
+- 측정 도구: Unity Profiler
+- 측정 환경: Unity Editor Play Mode
+- 측정 모듈: CPU Usage
+- 분석 방식: Hierarchy
+- 측정 대상: CG2 Spawn FX
+- 선택 프레임: 856
+
+#### 6-2. 성능 측정 결과
+
+| 측정 항목 | 측정값 |
+|---|---:|
+| CPU 전체 프레임 시간 | 16.71 ms |
+| CG2 Spawn FX 처리 시간 | 3.27 ms |
+| CPU 시간 점유율 | 19.5% |
+| GC Alloc | 400 B |
+| Calls | 1 |
+| Self Time | 0.02 ms |
+
+![Profiler 성능 측정](images/Week12_Profiler.png)
+
+#### 6-3. 측정 결과 분석
+
+CG2 Spawn FX의 처리 시간은 3.27ms로,
+선택한 전체 CPU 프레임 시간인 16.71ms의
+약 19.5%를 차지하였다.
+
+GC Alloc은 400B로 측정되었으며,
+이펙트 생성 과정에서 관리 메모리 할당이
+발생하는 것을 확인하였다.
+
+수업 시간의 참고 측정값인 2.97ms 및 411B와
+비교하였을 때 처리 시간은 0.30ms 증가하고
+GC Alloc은 11B 감소하였다.
+
+이번 결과는 CG2 Spawn FX 실습 마커의
+선택 프레임 측정값이며,
+개인 이펙트만의 단독 처리 비용과는 구분하였다.
+
+### 7. 문제 해결 및 개선 사항
+
+| 발생 문제 | 해결 방법 |
+|---|---|
+| 게임 시작 시 고정된 파티클 발생 | 불필요한 상시 파티클 제거 |
+| 사망 이펙트 연동 | Enemy AI의 Death Fx에 개인 프리팹 연결 |
+| 이펙트 반복 재생 방지 | Looping OFF 설정 |
+| 이펙트 오브젝트 정리 | Stop Action을 Destroy로 설정 |
+| 성능 측정 | Profiler Hierarchy를 활용한 CPU 및 GC Alloc 확인 |
+
+### 8. Web 빌드 및 최종 결과
+
+Unity Web 빌드를 통해 브라우저 환경에서
+게임 실행 및 전투 연출을 확인하였다.
+
+기말보고서에서는 랜턴 그림자와 사망 이펙트의
+활성화 여부에 따라 A, B, C 조건을 구성하고,
+프레임 시간, FPS, GC Alloc, 빌드 용량 및
+첫 화면 로딩 시간을 비교하였다.
+
+### 9. 실습 결론
+
+12주차 실습을 통해 절차적 셰이더와 Particle System을
+활용한 전투 이펙트 제작 방식을 학습하였다.
+
+기존 피격 및 디졸브 효과에 파티클을 추가하여
+전투의 시각적 표현을 강화하였으며,
+개인 이펙트를 Enemy AI와 연동하였다.
+
+또한 Profiler 측정을 통해 시각적 완성도뿐 아니라
+CPU 처리 비용과 메모리 할당량을 함께 고려하는
+최적화 과정의 중요성을 확인하였다.
+
+---
