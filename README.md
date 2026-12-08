@@ -371,7 +371,8 @@ Lerp의 출력값을 Fragment의 Base Color에 연결하여 피격 효과를 구
 
 ## 8. 피격 효과 시연 영상
 
-[▶ 피격 효과 시연 영상 보기](Assets/CG2Week10/Captures/week10_hit_flash.mp4)
+[▶ 피격 효과 시연 영상 보기](Assets/CG2Week10/Captures/week10_hit_flash.mp4.mp4)
+
 
 ## 9. 추가 측정 및 검증
 
