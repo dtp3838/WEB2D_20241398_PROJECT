@@ -368,9 +368,10 @@ MainTex와 FlashColor를 Lerp 노드의 A와 B에 연결하고, FlashAmount를 T
 
 Lerp의 출력값을 Fragment의 Base Color에 연결하여 피격 효과를 구현하였다. Alpha와 Normal Map 연결도 함께 구성하였다.
 
-## 8. 피격 효과 시연 GIF
 
-![Hit Flash Demo](Assets/CG2Week10/Captures/week10_hit_flash.gif)
+## 8. 피격 효과 시연 영상
+
+[▶ 피격 효과 시연 영상 보기](Assets/CG2Week10/Captures/week10_hit_flash.mp4)
 
 실제 게임 플레이에서 적이 공격받았을 때 피격 플래시 효과가 발생하고 원래 색상으로 복귀하는 모습을 확인하였다.
 
