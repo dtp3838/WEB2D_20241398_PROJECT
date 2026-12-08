@@ -260,6 +260,91 @@ material.color 방식은 OFF 상태에서 SetPass가 크게 증가하였다.
 
 
 
+---
+
+## 10주차 — Shader Graph 기초 (피격 효과)
+
+### 실습 요약
+
+- Sprite Lit Shader Graph에서 Lerp를 활용하여 기존 색상과 HDR FlashColor를 혼합하는 피격 플래시 효과를 구현하였다.
+- HitReceiver 스크립트에서 _FlashAmount를 1에서 0으로 제어하여 GPU 기반의 피격 효과를 구현하였다.
+- HDR Intensity 및 머티리얼 속성 전달 방식에 따른 밝기 변화와 렌더링 비용을 비교하였다.
+
+### 측정 #1 — 기존 피격 플래시
+
+| 측정 항목 | 피격 전 | 피격 직후 |
+|---|---:|---:|
+| SpriteRenderer.color | (1, 1, 1) | (1, 1, 1) |
+| 평균 밝기 (0~255) | 104 | 104 |
+| 30 이상 바뀐 픽셀 비율 | - | 0.0% |
+
+기존 SpriteRenderer.color 방식은 원래 색상에 흰색을 곱하기 때문에 피격 전후의 밝기 변화가 발생하지 않았다.
+
+### 측정 #3 — HDR Intensity에 따른 밝기 변화
+
+| 측정 위치 | 플래시 없음 | Intensity 0 | Intensity 1 | Intensity 2 |
+|---|---:|---:|---:|---:|
+| 횃불 옆 | 73 | 163 | 229 | 242 |
+| 기둥 그늘 | 47 | 98 | 164 | 182 |
+| 조명 밖 | 39 | 77 | 137 | 162 |
+
+HDR Intensity가 증가할수록 모든 측정 위치에서 밝기가 상승하였다. 조명 밖에서도 일반 흰색보다 HDR을 적용했을 때 피격 효과의 밝기가 증가하였다.
+
+### 측정 #5 — 피격 신호 및 GPU 플래시
+
+| 측정 항목 | 측정 결과 |
+|---|---:|
+| 신호 직후 FlashAmount | 1.00 |
+| 피격 전 평균 밝기 | 74 |
+| 피격 직후 평균 밝기 | 177 |
+| 30 이상 바뀐 픽셀 비율 | 56.8% |
+| 플래시 복귀 시간 | 약 126ms |
+| 복귀 프레임 | 18 |
+
+기존 방식에서는 픽셀 변화율이 0.0%였으나 Shader Graph를 사용하는 방식에서는 56.8%로 증가하였다.
+
+Time.unscaledDeltaTime을 사용하여 게임이 정지된 상태에서도 플래시 효과가 정상적으로 종료되는 것을 확인하였다.
+
+### 측정 #6 — 머티리얼 속성 전달 방식별 비용
+
+| 방식 | DrawCalls | SetPass | SRP Batcher | 새 머티리얼 |
+|---|---:|---:|---:|---:|
+| Sprite-Lit-Default 공유 | 36 | 20 | 25 | 0 |
+| M_HitFlash 공유 | 36 | 19 | 25 | 0 |
+| 한 마리만 MPB | 36 | 20 | 24 | 0 |
+| 20마리 모두 MPB | 17 | 20 | 5 | 0 |
+| 20마리 모두 .material 복제 | 36 | 19 | 25 | 20 |
+
+.material 복제 방식은 머티리얼 공유 방식과 동일한 DrawCalls, SetPass 및 SRP Batcher 호출 수를 유지하였다.
+
+MaterialPropertyBlock을 모든 적에게 적용한 경우 DrawCalls는 감소하였지만 SRP Batcher 호출 수는 25에서 5로 감소하였다. 이를 통해 렌더링 호출 수뿐만 아니라 배칭 방식과 머티리얼 생성 비용도 함께 고려해야 함을 확인하였다.
+
+### 피격 효과 적용 전후
+
+![피격 효과 전후 비교](Assets/CG2Week10/Captures/week10_hit_before_after.png)
+
+### Shader Graph 노드 구성
+
+![Shader Graph](Assets/CG2Week10/Captures/week10_shader_graph.png)
+
+MainTex와 FlashColor를 Lerp로 혼합하고 FlashAmount를 보간값으로 연결하였다. 원본 텍스처의 Alpha와 Normal Map도 Fragment에 연결하였다.
+
+### 피격 효과 시연 GIF
+
+![Hit Flash Demo](Assets/CG2Week10/Captures/week10_hit_flash.gif)
+
+### 추가 검증 및 특이사항
+
+- 측정 #1~#6의 기록을 모두 확보하였다.
+- Lerp 계산 최대 오차는 0.001로 측정되었다.
+- 머티리얼 변경 전후 DrawCalls 59, SetPass 109로 동일하게 측정되었다.
+- Alpha 외부 픽셀 변화율 50.3%, 노멀 맵 입체감 점수 0.0은 추가 검증이 필요한 항목이다.
+- 11주차 디졸브 효과를 유지하기 위해 Enemy의 기존 머티리얼을 보존하였다.
+- 최종 체크포인트에서 Enemy 프리팹 머티리얼 관련 경고 1개가 남아 있다.
+- 후속 주차 작업이 반영된 프로젝트에서 측정하였으므로 초기 수업 예제와 측정 환경 및 일부 수치에 차이가 있다.
+
+---
+
 
 
 
